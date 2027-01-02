@@ -47,13 +47,13 @@ class SitemapController extends BackendAbstractController
     protected const NAV_CURSOR = '/backend/seo/sitemap/list';
 
     private const IMPORT_REFUSALS = [
-        StockImportException::NO_ORIGIN  => 'Die Adresse der Webseite fehlt (canonicalBaseUrl in config/client/systemConfig.inc.php)',
-        StockImportException::TOO_LARGE  => 'Die Datei ist zu gross',
-        StockImportException::DOCTYPE    => 'Die Datei enthält einen DOCTYPE und wird nicht gelesen',
-        StockImportException::NO_SITEMAP => 'Die Datei ist keine Sitemap',
-        StockImportException::INDEX      => 'Die Datei ist ein Verzeichnis von Sitemaps, bitte die einzelnen Sitemaps importieren',
-        StockImportException::TOO_MANY   => 'Die Datei enthält mehr als ' . StockImport::MAX_ADDRESSES . ' Adressen',
-        StockImportException::EMPTY      => 'Die Datei enthält keine Adressen',
+        StockImportException::TOO_LARGE     => 'Die Datei ist zu gross',
+        StockImportException::DOCTYPE       => 'Die Datei enthält einen DOCTYPE und wird nicht gelesen',
+        StockImportException::NO_SITEMAP    => 'Die Datei ist keine Sitemap',
+        StockImportException::INDEX         => 'Die Datei ist ein Verzeichnis von Sitemaps, bitte die einzelnen Sitemaps importieren',
+        StockImportException::TOO_MANY      => 'Die Datei enthält mehr als ' . StockImport::MAX_ADDRESSES . ' Adressen',
+        StockImportException::EMPTY         => 'Die Datei enthält keine Adressen',
+        StockImportException::SEVERAL_HOSTS => 'Die Datei enthält Adressen von mehreren Webseiten: ',
     ];
 
     protected function listAction(): HtmlResponse
@@ -139,9 +139,9 @@ class SitemapController extends BackendAbstractController
         }
         $bytes = (string) $file->bytes();
         try {
-            $import = StockImport::read($bytes, LiveDoor::current());
+            $import = StockImport::read($bytes);
         } catch (StockImportException $e) {
-            return $this->importRefused(self::IMPORT_REFUSALS[$e->getCode()]);
+            return $this->importRefused(self::IMPORT_REFUSALS[$e->getCode()] . $e->hosts);
         }
         $stock       = new AddressStock();
         $fingerprint = hash('sha256', $bytes);
@@ -165,6 +165,7 @@ class SitemapController extends BackendAbstractController
 
         return $this->importAnswer('success', '', $fingerprint, (new TemplateRenderer(self::NAMESPACE))->partial('Seo/SitemapController/_importRead', [
             'notice'  => $asked ? 'Andere Datei, neu geprüft. Noch nichts importiert.' : '',
+            'host'    => $import->host,
             'new'     => $new,
             'known'   => count($import->addresses) - $new,
             'refused' => $import->refused,
