@@ -34,7 +34,7 @@
 
 <section data-help-field="title">
 <h3>Titel</h3>
-<p>Der Name des Inhalts in der Liste. Pflicht, höchstens 120 Zeichen. Den Titel im Browser-Tab und bei Google legst du unter Webseiten › Metadaten fest.</p>
+<p>Der Name des Inhalts in der Liste. Pflicht, höchstens 120 Zeichen. Den Titel im Browser-Tab und bei Google legst du unter Webseiten › SEO › Metadaten fest.</p>
 </section>
 
 <section data-help-field="group">

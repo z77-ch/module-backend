@@ -51,7 +51,12 @@ URL schema: `/backend/{group}/{controller}/{action}` (ADR-005). Role = the minim
 | — | `/backend/system/setup/setup` | guest | First admin of a non-interactive install, gated by `SETUP_TOKEN`; `/login` links here while it is pending |
 | Übersicht | `/backend/system/dashboard/overview` | editor | Entry page after sign-in |
 | Webseiten › Inhalte | `/backend/content/content/list` | editor (delete: admin) | Content documents, variants, publish, versions; page editor on the website |
-| Webseiten › Metadaten | `/backend/content/meta-data/list` | admin | SEO title / description per page and language |
+| Webseiten › SEO › Metadaten | `/backend/content/meta-data/list` | admin | SEO title / description per page and language |
+| Webseiten › SEO › Sitemap | `/backend/seo/sitemap/list` | admin | The published sitemap; «Sitemap erstellen» publishes it |
+| Webseiten › SEO › Sitemap › Bestand | `/backend/seo/sitemap/stock` | admin | Every address ever published; «Importieren …» reads an old `sitemap.xml` |
+| Webseiten › SEO › Check | `/backend/seo/address-check/list` | admin | Old addresses without a page; «Prüfen» compares again; per address a redirect or «404» |
+| Webseiten › SEO › Check › Entschieden | `/backend/seo/address-check/decided` | admin | What was decided, by whom and when |
+| — | `/sitemap.xml`, `/robots.txt` | guest | Public files, reserved routes; a project's own file in `public/` wins |
 | Webseiten › Übersetzungen | `/backend/content/translation/list` | admin | UI texts and route slugs per language |
 | Webseiten › Navigation | `/backend/content/navigation/list` | admin | Menu tree (drag & drop), render slots |
 | Webseiten › Navigation › Nav Alias | `/backend/content/navigation-alias/list` | admin | URL aliases of navigation entries |

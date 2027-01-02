@@ -9,6 +9,7 @@ return [
     'groupDefaults' => [
         'system'    => 'dashboard',
         'content'   => 'navigation',
+        'seo'       => 'sitemap',
         'documents' => 'drive',
         'service'   => 'backup',
         // Business master data of the order/debtor/financial plan (ADR-040):
@@ -103,6 +104,13 @@ return [
     //     ],
     // ],
     'controllers'   => [
+        'seo' => [
+            // GUEST — the public files `/sitemap.xml` and `/robots.txt`. NO defaultAction: the `list`
+            // convention finds no listAction here, so the bare controller path answers 404.
+            'SitemapFileController' => [
+                'controllerRole' => AuthRole::GUEST,
+            ],
+        ],
         'system' => [
             // GUEST — the login screen must be reachable without auth.
             'LoginController' => [
@@ -328,7 +336,22 @@ return [
     // `/stats/report/{token}` — the token is the one content slug. A reserved
     // route so the address carries no `/backend`; it stays in THIS module
     // because the backend is neither counted by the statistic nor page-cached.
+    //
+    // `/sitemap.xml` and `/robots.txt` (SEO-AREA-001, metadata.md): only asked when the project has no
+    // such file in `public/` — the web server serves an existing file first.
     'reservedRoutes' => [
+        '/sitemap.xml' => [
+            'module'     => 'backend',
+            'group'      => 'seo',
+            'controller' => 'sitemap-file',
+            'action'     => 'serve',
+        ],
+        '/robots.txt' => [
+            'module'     => 'backend',
+            'group'      => 'seo',
+            'controller' => 'sitemap-file',
+            'action'     => 'robots',
+        ],
         '/stats/report' => [
             'module'     => 'backend',
             'group'      => 'service',
@@ -345,6 +368,7 @@ return [
     // how many open setup steps the dashboard shows at once. Not set here on purpose (Rule 2).
     'dashboard' => [
         \Z77\Module\Backend\Dashboard\ServiceDashboard::class,
+        \Z77\Module\Backend\Dashboard\SeoDashboard::class,
         \Z77\Module\Backend\Dashboard\ProjectHealthDashboard::class,
     ],
 
@@ -474,6 +498,16 @@ return [
             'runAs'           => AuthRole::CRON_JOB,
             'maxAttempts'     => 2,
             'defaultSchedule' => 'weekly@mon,04:20',
+        ],
+        // SEO › Check (SEO-AREA-001): publishes the sitemap, checks the stock, mails what newly needs
+        // a decision. Ships a schedule because it deletes nothing (owner: «1mal täglich»); the mail goes
+        // out only once Service › E-Mail has a recipient for 'seoCheck'.
+        'seo-refresh' => [
+            'class'           => \Z77\Module\Backend\Jobs\SeoRefreshJob::class,
+            'label'           => 'SEO: Sitemap und Check',
+            'runAs'           => AuthRole::CRON_JOB,
+            'maxAttempts'     => 2,
+            'defaultSchedule' => 'daily@04:20',
         ],
     ],
 ];

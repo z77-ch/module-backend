@@ -1,6 +1,6 @@
 <?php
 /**
- * Help for the metadata list «Webseiten › Metadaten» (ADR-048, HELP-003) — attached by
+ * Help for the metadata list «Webseiten › SEO › Metadaten» (ADR-048, HELP-003) — attached by
  * `MetaDataController::listAction()` with `toolbar: true` (page request only). One row per
  * routable page of a public view area, the status of its SEO metadata in the editing language.
  * The edit window has its own help (`edit.help`). Static text, no context.

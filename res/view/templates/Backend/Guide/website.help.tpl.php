@@ -1,7 +1,7 @@
 <?php
 /**
  * Base knowledge of the KI-Assistent (ADR-055): how the website is maintained across the screens
- * of «Webseiten» (Inhalte, Metadaten, Übersetzungen, Navigation, Nav Alias) and the page editor on
+ * of «Webseiten» (Inhalte, Übersetzungen, SEO, Navigation, Nav Alias) and the page editor on
  * the website itself («Seite bearbeiten», ADR-045 §4) — change a text, prepare and publish a
  * variant set, restore a version, menu, address, SEO title, who may do what. Not attached to a
  * screen: the help index finds every `*.help.tpl.php` under the module's templates. Static text,
@@ -34,14 +34,18 @@
     <li><strong>Menünamen ändern oder übersetzen</strong>: Webseiten › Übersetzungen, Schlüssel <code>nav.</code> + Action (z.B. <code>nav.contact</code>).</li>
     <li><strong>Menü ordnen, Eintrag aus- oder einblenden</strong>: Webseiten › Navigation: ziehen, Schalter.</li>
     <li><strong>Adresse einer Seite</strong>: Webseiten › Navigation › Nav Alias. Die Wörter der Adresse in anderen Sprachen: Übersetzungen › Routen-Slugs.</li>
-    <li><strong>Seitentitel und Beschreibung für Google</strong>: Webseiten › Metadaten, pro Seite und Sprache.</li>
+    <li><strong>Seitentitel und Beschreibung für Google</strong>: Webseiten › SEO › Metadaten, pro Seite und Sprache.</li>
+    <li><strong>Google sagen, welche Seiten es gibt</strong>: Webseiten › SEO › Sitemap, <strong>Sitemap erstellen</strong>.</li>
+    <li><strong>Alte Adressen finden, die es nicht mehr gibt</strong>: Webseiten › SEO › Check, <strong>Prüfen</strong>.</li>
+    <li><strong>Eine alte Adresse auf eine Seite weiterleiten</strong>: Webseiten › SEO › Check, den <strong>Stift</strong> der Adresse, <strong>Weiterleiten</strong>.</li>
+    <li><strong>Adressen einer alten Webseite übernehmen</strong>: Webseiten › SEO › Sitemap › Bestand, <strong>Importieren …</strong>.</li>
 </ul>
 
 <h4>Sprachen</h4>
 <p>Inhalte und Metadaten gibt es pro Sprache. Die Listen zeigen eine <strong>Bearbeitungssprache</strong> (Wahl in der Werkzeugleiste); Neues entsteht in ihr. Fehlt ein Inhalt in einer Sprache, zeigt die Webseite den der Standardsprache.</p>
 
 <h4>Wer darf was</h4>
-<p>Die Rolle <strong>Redaktor</strong> bearbeitet Inhalte im Backend und auf der Seite, legt Varianten an, veröffentlicht und stellt Versionen wieder her. Inhalte, Varianten und Versionen <strong>löschen</strong> sowie Metadaten, Übersetzungen, Navigation und Nav Alias sind der Rolle <strong>Admin</strong> (und höher) vorbehalten.</p>
+<p>Die Rolle <strong>Redaktor</strong> bearbeitet Inhalte im Backend und auf der Seite, legt Varianten an, veröffentlicht und stellt Versionen wieder her. Inhalte, Varianten und Versionen <strong>löschen</strong> sowie Metadaten, Sitemap, Übersetzungen, Navigation und Nav Alias sind der Rolle <strong>Admin</strong> (und höher) vorbehalten.</p>
 
 <h4>Was es noch nicht gibt</h4>
 <p>Eine ganz neue Seite mit eigener Adresse und eigenem Text braucht heute eine Programmänderung. Noch nicht verfügbar: Suche in den Inhalten, eigene Metadaten pro Detailseite. Das folgt.</p>
